@@ -1,0 +1,40 @@
+[data] source=yahoo  closes=3987  2016-01-01 .. 2026-11-30
+[data] train targets 2016-01-23..2023-08-28 | val 2023-08-29..2025-04-13 | test 2025-04-14..2026-11-30
+[data] d=23  N=3965  train/val/test=2775/594/596
+[data] bin edges (log-return) = [-0.01874, -0.0029, 0.00639, 0.02273]
+[data] bin freq train = [0.2, 0.2, 0.2, 0.2, 0.2]
+[data] bin freq test  = [0.159, 0.26, 0.25, 0.24, 0.091]
+[baseline] rolling Gaussian MC ...
+[baseline] AR(1)-GARCH(1,1) Gaussian MC (refit daily) ...
+[baseline] AR(1)-GARCH(1,1) Student-t MC (refit daily) ...
+[train] Hybrid quantum-classical (PQC head)    seed 0: best val NLL 1.6411 at epoch 63, test NLL 1.5876
+[train] Hybrid quantum-classical (PQC head)    seed 1: best val NLL 1.7928 at epoch 24, test NLL 1.6618
+[train] Hybrid quantum-classical (PQC head)    seed 2: best val NLL 1.6042 at epoch 21, test NLL 1.5716
+[train] Hybrid quantum-classical (PQC head)    seed 3: best val NLL 1.7440 at epoch 98, test NLL 1.6667
+[train] Hybrid quantum-classical (PQC head)    seed 4: best val NLL 1.6022 at epoch 44, test NLL 1.5622
+[train] Ablation: same encoder, linear head    seed 0: best val NLL 1.5941 at epoch 28, test NLL 1.5664
+[train] Ablation: same encoder, linear head    seed 1: best val NLL 1.6013 at epoch 12, test NLL 1.5620
+[train] Ablation: same encoder, linear head    seed 2: best val NLL 1.6037 at epoch 2, test NLL 1.5895
+[train] Ablation: same encoder, linear head    seed 3: best val NLL 1.6074 at epoch 9, test NLL 1.5639
+[train] Ablation: same encoder, linear head    seed 4: best val NLL 1.6106 at epoch 7, test NLL 1.5589
+[train] Classical MLP (softmax)                seed 0: best val NLL 1.6023 at epoch 2, test NLL 1.5875
+[train] Classical MLP (softmax)                seed 1: best val NLL 1.6018 at epoch 3, test NLL 1.5685
+[train] Classical MLP (softmax)                seed 2: best val NLL 1.6018 at epoch 14, test NLL 1.5620
+[train] Classical MLP (softmax)                seed 3: best val NLL 1.6056 at epoch 2, test NLL 1.5693
+[train] Classical MLP (softmax)                seed 4: best val NLL 1.6038 at epoch 8, test NLL 1.5612
+
+=================== TEST SET (mean +- std over seeds) ===================
+model                                                NLL             acc           Brier             ECE  DM(hybrid vs row)
+(reference: ln 5 = 1.6094)              
+Uniform                                   1.6094          0.1594          0.8000          0.0406          +0.04 (p=0.969)
+Climatology (train frequencies)           1.6094          0.1594          0.8000          0.0406          +0.04 (p=0.969)
+Classical MC, rolling Gaussian            1.6043          0.2013          0.8003          0.1123          +0.35 (p=0.726)
+AR(1)-GARCH(1,1) MC, Gaussian             1.6222          0.2232          0.8043          0.0273          -0.77 (p=0.440)
+AR(1)-GARCH(1,1) MC, Student-t            1.5540          0.2584          0.7800          0.0195          +4.12 (p=0.000)
+Classical MLP (softmax)                   1.5697+-0.0095  0.2487+-0.0143  0.7860+-0.0030  0.0277+-0.0145  +4.03 (p=0.000)
+Ablation: same encoder, linear head       1.5681+-0.0109  0.2497+-0.0059  0.7858+-0.0031  0.0388+-0.0149  +4.29 (p=0.000)
+Hybrid quantum-classical (PQC head)       1.6100+-0.0450  0.2466+-0.0159  0.7964+-0.0111  0.0541+-0.0229  
+DM < 0 means the hybrid model has LOWER log-loss than the row model.
+
+[sample] 5 sampled returns for first 3 test days: [[0.0016, -0.0484, 0.0016, -0.0484, 0.0016], [0.0016, 0.0134, 0.0016, -0.0484, -0.0093], [0.0016, 0.0016, 0.0134, -0.0093, 0.0134]]
+[statevector] P(bitstring), first test day: [0.1287, 0.1318, 0.0476, 0.0457, 0.2398, 0.2361, 0.0823, 0.0879]
